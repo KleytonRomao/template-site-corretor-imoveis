@@ -3,84 +3,127 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ImobPrime - Gestão de Imóveis</title>
+  <title>Painel da Corretora | Camila Andrade</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            sand: {
+              50: '#FAF8F5',
+              100: '#F3EFEA',
+              200: '#E6DFD5',
+            },
+            forest: {
+              700: '#24473A',
+              800: '#1B362C',
+              900: '#12241D',
+            },
+            brass: {
+              600: '#9E7238',
+            }
+          }
+        }
+      }
+    };
+  </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body class="bg-slate-100 font-sans min-h-screen text-slate-800">
+<body class="bg-sand-50 font-sans min-h-screen text-stone-800 antialiased">
 
-  <header class="bg-slate-900 text-white shadow-md">
-    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-      <div class="flex items-center space-x-3">
-        <div class="w-8 h-8 bg-emerald-600 rounded flex items-center justify-center font-bold">IP</div>
-        <span class="text-xl font-bold">ImobPrime Painel</span>
+  <header class="bg-white/90 backdrop-blur-md border-b border-sand-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div>
+        <span class="font-serif text-lg sm:text-xl font-bold text-stone-900 block leading-none">Camila Andrade</span>
+        <span class="text-[10px] uppercase tracking-[0.18em] text-brass-600 font-bold mt-1 block">Área de Gestão de Imóveis</span>
       </div>
       <div id="user-info" class="hidden items-center space-x-4">
-        <span id="user-name" class="text-sm font-semibold text-emerald-400"></span>
-        <button onclick="logout()" class="bg-rose-600 hover:bg-rose-700 text-xs text-white px-3 py-1.5 rounded font-bold transition">Sair</button>
+        <span id="user-name" class="text-xs sm:text-sm font-semibold text-forest-800"></span>
+        <button type="button" onclick="logout()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs px-3.5 py-1.5 rounded-full font-semibold transition">
+          Sair
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto p-4 sm:p-6">
+  <main class="max-w-6xl mx-auto p-4 sm:p-6 lg:py-10">
 
     <!-- AUTENTICAÇÃO -->
-    <div id="auth-container" class="max-w-md mx-auto bg-white p-6 rounded-xl shadow-md border border-slate-200">
-      <div class="flex border-b mb-6">
-        <button id="btn-tab-login" onclick="switchAuthTab('login')" class="w-1/2 py-2 font-bold border-b-2 border-emerald-600 text-emerald-600">Login</button>
-        <button id="btn-tab-register" onclick="switchAuthTab('register')" class="w-1/2 py-2 font-bold border-b-2 border-transparent text-slate-400">Cadastrar</button>
+    <div id="auth-container" class="max-w-md mx-auto bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-sand-200 mt-6">
+      <div class="flex border-b border-sand-200 mb-6">
+        <button type="button" id="btn-tab-login" onclick="switchAuthTab('login')" class="w-1/2 py-2.5 text-sm font-bold border-b-2 border-forest-800 text-forest-800 transition-colors">
+          Entrar
+        </button>
+        <button type="button" id="btn-tab-register" onclick="switchAuthTab('register')" class="w-1/2 py-2.5 text-sm font-bold border-b-2 border-transparent text-stone-400 hover:text-stone-700 transition-colors">
+          Criar Conta
+        </button>
       </div>
 
       <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">E-mail</label>
-          <input type="email" id="login-email" required class="w-full bg-slate-50 border p-2.5 rounded text-sm">
+          <label class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1">E-mail</label>
+          <input type="email" id="login-email" required class="w-full bg-sand-50 border border-sand-200 p-2.5 rounded-xl text-sm focus:outline-none focus:border-forest-800">
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Senha</label>
-          <input type="password" id="login-senha" required class="w-full bg-slate-50 border p-2.5 rounded text-sm">
+          <label class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1">Senha</label>
+          <input type="password" id="login-senha" required class="w-full bg-sand-50 border border-sand-200 p-2.5 rounded-xl text-sm focus:outline-none focus:border-forest-800">
         </div>
-        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded transition">Entrar</button>
+        <button type="submit" id="btn-login-submit" class="w-full bg-forest-800 hover:bg-forest-900 text-white font-semibold py-2.5 rounded-xl text-sm transition">
+          Acessar Painel
+        </button>
       </form>
 
       <form id="form-register" onsubmit="handleRegister(event)" class="space-y-4 hidden">
         <div>
-          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Nome Completo</label>
-          <input type="text" id="reg-nome" required class="w-full bg-slate-50 border p-2.5 rounded text-sm">
+          <label class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1">Nome Completo</label>
+          <input type="text" id="reg-nome" required class="w-full bg-sand-50 border border-sand-200 p-2.5 rounded-xl text-sm focus:outline-none focus:border-forest-800">
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">E-mail</label>
-          <input type="email" id="reg-email" required class="w-full bg-slate-50 border p-2.5 rounded text-sm">
+          <label class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1">E-mail</label>
+          <input type="email" id="reg-email" required class="w-full bg-sand-50 border border-sand-200 p-2.5 rounded-xl text-sm focus:outline-none focus:border-forest-800">
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Senha</label>
-          <input type="password" id="reg-senha" required class="w-full bg-slate-50 border p-2.5 rounded text-sm">
+          <label class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1">Senha</label>
+          <input type="password" id="reg-senha" required class="w-full bg-sand-50 border border-sand-200 p-2.5 rounded-xl text-sm focus:outline-none focus:border-forest-800">
         </div>
-        <button type="submit" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-2.5 rounded transition">Criar Conta</button>
+        <button type="submit" id="btn-reg-submit" class="w-full bg-stone-900 hover:bg-forest-800 text-white font-semibold py-2.5 rounded-xl text-sm transition">
+          Cadastrar
+        </button>
       </form>
 
-      <div id="auth-alert" class="hidden mt-4 p-3 text-xs rounded font-semibold text-center"></div>
+      <div id="auth-alert" class="hidden mt-4 p-3 text-xs rounded-xl font-semibold text-center"></div>
     </div>
 
     <!-- PAINEL DE GESTÃO DE IMÓVEIS -->
-    <div id="dashboard-container" class="hidden space-y-8">
-      
+    <div id="dashboard-container" class="hidden space-y-10">
+
+      <!-- NOTIFICAÇÃO GLOBAL DO PAINEL -->
+      <div id="panel-alert" class="hidden p-3.5 text-xs rounded-xl font-semibold text-center"></div>
+
       <!-- FORMULÁRIO DE CADASTRO DE IMÓVEL -->
-      <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
-        <h2 class="font-bold text-lg text-slate-800 mb-4 border-b pb-2 flex items-center space-x-2">
-          <i class="fa-solid fa-house-medical text-emerald-600"></i>
-          <span>Cadastrar Novo Imóvel</span>
-        </h2>
+      <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-sand-200">
+        <div class="mb-6 pb-3 border-b border-sand-100">
+          <span class="text-[11px] uppercase tracking-[0.18em] text-brass-600 font-bold">Novo Anúncio</span>
+          <h2 class="font-serif font-bold text-2xl text-stone-900 mt-0.5">Cadastrar Imóvel</h2>
+        </div>
 
         <form onsubmit="handleCreateProperty(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="md:col-span-2">
-            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Título do Anúncio</label>
-            <input type="text" id="imov-titulo" placeholder="Ex: Casa com Piscina em Condomínio" required class="w-full bg-slate-50 border p-2.5 rounded text-sm">
+            <label class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1">Título do Anúncio *</label>
+            <input type="text" id="imov-titulo" placeholder="Ex: Casa com Piscina em Condomínio" required class="w-full bg-sand-50 border border-sand-200 p-2.5 rounded-xl text-sm focus:outline-none focus:border-forest-800">
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Tipo de Imóvel</label>
-            <select id="imov-tipo" class="w-full bg-slate-50 border p-2.5 rounded text-sm">
+            <label class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1">Tipo de Imóvel</label>
+            <select id="imov-tipo" class="w-full bg-sand-50 border border-sand-200 p-2.5 rounded-xl text-sm focus:outline-none focus:border-forest-800">
               <option value="Casa">Casa</option>
               <option value="Apartamento">Apartamento</option>
               <option value="Cobertura">Cobertura</option>
@@ -89,62 +132,69 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Finalidade</label>
-            <select id="imov-finalidade" class="w-full bg-slate-50 border p-2.5 rounded text-sm">
+            <label class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1">Finalidade</label>
+            <select id="imov-finalidade" class="w-full bg-sand-50 border border-sand-200 p-2.5 rounded-xl text-sm focus:outline-none focus:border-forest-800">
               <option value="Venda">Venda</option>
               <option value="Aluguel">Aluguel</option>
             </select>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Preço (R$)</label>
-            <input type="number" step="0.01" id="imov-preco" placeholder="500000" required class="w-full bg-slate-50 border p-2.5 rounded text-sm">
+            <label class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1">Preço (R$) *</label>
+            <input type="number" step="0.01" min="0" id="imov-preco" placeholder="500000" required class="w-full bg-sand-50 border border-sand-200 p-2.5 rounded-xl text-sm focus:outline-none focus:border-forest-800">
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Área Útil (m²)</label>
-            <input type="number" step="0.1" id="imov-area" placeholder="120" required class="w-full bg-slate-50 border p-2.5 rounded text-sm">
+            <label class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1">Área Útil (m²) *</label>
+            <input type="number" step="0.1" min="1" id="imov-area" placeholder="120" required class="w-full bg-sand-50 border border-sand-200 p-2.5 rounded-xl text-sm focus:outline-none focus:border-forest-800">
           </div>
 
           <div class="md:col-span-3">
-            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Endereço Completo</label>
-            <input type="text" id="imov-endereco" placeholder="Rua, Número, Bairro, Cidade - UF" required class="w-full bg-slate-50 border p-2.5 rounded text-sm">
+            <label class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1">Endereço Completo *</label>
+            <input type="text" id="imov-endereco" placeholder="Rua, Número, Bairro, Cidade - UF" required class="w-full bg-sand-50 border border-sand-200 p-2.5 rounded-xl text-sm focus:outline-none focus:border-forest-800">
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Quartos</label>
-            <input type="number" id="imov-quartos" value="3" required class="w-full bg-slate-50 border p-2.5 rounded text-sm">
+            <label class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1">Quartos</label>
+            <input type="number" min="0" id="imov-quartos" value="3" required class="w-full bg-sand-50 border border-sand-200 p-2.5 rounded-xl text-sm focus:outline-none focus:border-forest-800">
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Banheiros</label>
-            <input type="number" id="imov-banheiros" value="2" required class="w-full bg-slate-50 border p-2.5 rounded text-sm">
+            <label class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1">Banheiros</label>
+            <input type="number" min="0" id="imov-banheiros" value="2" required class="w-full bg-sand-50 border border-sand-200 p-2.5 rounded-xl text-sm focus:outline-none focus:border-forest-800">
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Vagas de Garagem</label>
-            <input type="number" id="imov-vagas" value="2" required class="w-full bg-slate-50 border p-2.5 rounded text-sm">
+            <label class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1">Vagas de Garagem</label>
+            <input type="number" min="0" id="imov-vagas" value="2" required class="w-full bg-sand-50 border border-sand-200 p-2.5 rounded-xl text-sm focus:outline-none focus:border-forest-800">
           </div>
 
           <div class="md:col-span-3">
-            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">URL da Imagem/Foto</label>
-            <input type="url" id="imov-imagem" placeholder="https://exemplo.com/foto-casa.jpg" required class="w-full bg-slate-50 border p-2.5 rounded text-sm">
+            <label class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1">URL da Imagem / Foto *</label>
+            <input type="url" id="imov-imagem" placeholder="https://exemplo.com/foto-casa.jpg" required class="w-full bg-sand-50 border border-sand-200 p-2.5 rounded-xl text-sm focus:outline-none focus:border-forest-800">
           </div>
 
           <div class="md:col-span-3">
-            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Descrição do Imóvel</label>
-            <textarea id="imov-descricao" rows="3" placeholder="Detalhes adicionais, acabamento, condomínio..." class="w-full bg-slate-50 border p-2.5 rounded text-sm"></textarea>
+            <label class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1">Descrição do Imóvel</label>
+            <textarea id="imov-descricao" rows="3" placeholder="Detalhes adicionais, acabamento, condomínio..." class="w-full bg-sand-50 border border-sand-200 p-2.5 rounded-xl text-sm focus:outline-none focus:border-forest-800"></textarea>
           </div>
 
-          <button type="submit" class="md:col-span-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded text-sm transition">
-            Cadastrar Imóvel
+          <button type="submit" id="btn-create-submit" class="md:col-span-3 bg-forest-800 hover:bg-forest-900 text-white font-semibold py-3 rounded-xl text-sm transition">
+            Publicar Imóvel
           </button>
         </form>
       </div>
 
       <!-- LISTA DE IMÓVEIS CADASTRADOS -->
       <div>
-        <h2 class="font-bold text-xl text-slate-800 mb-4">Imóveis Cadastrados</h2>
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.18em] text-brass-600 font-bold">Portfólio Ativo</span>
+            <h2 class="font-serif font-bold text-2xl text-stone-900">Imóveis Cadastrados</h2>
+          </div>
+          <span id="total-count" class="text-xs font-semibold text-stone-500"></span>
+        </div>
+
         <div id="properties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <!-- Renderizado via JS -->
         </div>
@@ -157,23 +207,54 @@
   <script>
     const API_URL = "https://spyjk.top:8086/api";
 
-    function showAlert(msg, isSuccess = false) {
-      const alertBox = document.getElementById('auth-alert');
+    function escapeHTML(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showAlert(msg, isSuccess = false, targetId = 'auth-alert') {
+      const alertBox = document.getElementById(targetId);
+      if (!alertBox) return;
       alertBox.textContent = msg;
-      alertBox.className = `mt-4 p-3 text-xs rounded font-semibold text-center ${isSuccess ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`;
+      alertBox.className = `p-3.5 text-xs rounded-xl font-semibold text-center ${
+        targetId === 'auth-alert' ? 'mt-4 ' : ''
+      }${isSuccess ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200'}`;
       alertBox.classList.remove('hidden');
+
+      if (targetId === 'panel-alert') {
+        setTimeout(() => alertBox.classList.add('hidden'), 4000);
+      }
     }
 
     function switchAuthTab(tab) {
-      document.getElementById('form-login').classList.toggle('hidden', tab !== 'login');
-      document.getElementById('form-register').classList.toggle('hidden', tab !== 'register');
+      const isLogin = tab === 'login';
+      document.getElementById('form-login').classList.toggle('hidden', !isLogin);
+      document.getElementById('form-register').classList.toggle('hidden', isLogin);
       document.getElementById('auth-alert').classList.add('hidden');
+
+      const tabLogin = document.getElementById('btn-tab-login');
+      const tabReg = document.getElementById('btn-tab-register');
+
+      tabLogin.className = `w-1/2 py-2.5 text-sm font-bold border-b-2 transition-colors ${
+        isLogin ? 'border-forest-800 text-forest-800' : 'border-transparent text-stone-400 hover:text-stone-700'
+      }`;
+      tabReg.className = `w-1/2 py-2.5 text-sm font-bold border-b-2 transition-colors ${
+        !isLogin ? 'border-forest-800 text-forest-800' : 'border-transparent text-stone-400 hover:text-stone-700'
+      }`;
     }
 
     async function handleLogin(e) {
       e.preventDefault();
-      const email = document.getElementById('login-email').value;
+      const btn = document.getElementById('btn-login-submit');
+      const email = document.getElementById('login-email').value.trim();
       const senha = document.getElementById('login-senha').value;
+
+      btn.disabled = true;
+      btn.textContent = 'Entrando...';
 
       try {
         const res = await fetch(`${API_URL}/auth/login`, {
@@ -189,15 +270,22 @@
         localStorage.setItem('usuario', JSON.stringify(data.usuario));
         checkAuth();
       } catch (err) {
-        showAlert(err.message);
+        showAlert(err.message, false, 'auth-alert');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Acessar Painel';
       }
     }
 
     async function handleRegister(e) {
       e.preventDefault();
-      const nome = document.getElementById('reg-nome').value;
-      const email = document.getElementById('reg-email').value;
+      const btn = document.getElementById('btn-reg-submit');
+      const nome = document.getElementById('reg-nome').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
       const senha = document.getElementById('reg-senha').value;
+
+      btn.disabled = true;
+      btn.textContent = 'Criando...';
 
       try {
         const res = await fetch(`${API_URL}/auth/register`, {
@@ -209,16 +297,22 @@
 
         if (!res.ok) throw new Error(data.detail || 'Erro ao registrar');
 
-        showAlert('Conta criada com sucesso! Faça login.', true);
         switchAuthTab('login');
+        showAlert('Conta criada com sucesso! Faça login.', true, 'auth-alert');
       } catch (err) {
-        showAlert(err.message);
+        showAlert(err.message, false, 'auth-alert');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Cadastrar';
       }
     }
 
     function checkAuth() {
       const token = localStorage.getItem('token');
-      const usuario = JSON.parse(localStorage.getItem('usuario') || '{}');
+      let usuario = {};
+      try {
+        usuario = JSON.parse(localStorage.getItem('usuario') || '{}');
+      } catch (_) {}
 
       if (token && usuario.nome) {
         document.getElementById('auth-container').classList.add('hidden');
@@ -235,63 +329,99 @@
     }
 
     function logout() {
-      localStorage.clear();
+      localStorage.removeItem('token');
+      localStorage.removeItem('usuario');
       checkAuth();
     }
 
     async function loadProperties() {
+      const grid = document.getElementById('properties-grid');
+      const countEl = document.getElementById('total-count');
+
       try {
         const res = await fetch(`${API_URL}/imoveis`);
+        if (!res.ok) throw new Error('Falha ao buscar imóveis');
         const data = await res.json();
 
-        const grid = document.getElementById('properties-grid');
-        grid.innerHTML = data.map(p => `
-          <div class="bg-white rounded-xl overflow-hidden shadow border border-slate-200 flex flex-col justify-between">
-            <div>
-              <img src="${p.imagem_url}" alt="${p.titulo}" class="w-full h-48 object-cover">
-              <div class="p-4">
-                <div class="flex justify-between items-center mb-1">
-                  <span class="text-xs font-bold uppercase text-emerald-600">${p.tipo} • ${p.finalidade}</span>
-                  <span class="text-lg font-extrabold text-slate-900">R$ ${p.preco.toLocaleString('pt-BR')}</span>
-                </div>
-                <h3 class="font-bold text-slate-800 text-base line-clamp-1">${p.titulo}</h3>
-                <p class="text-xs text-slate-500 mt-1 line-clamp-1"><i class="fa-solid fa-location-dot mr-1"></i>${p.endereco}</p>
-                <div class="mt-4 pt-3 border-t grid grid-cols-3 gap-2 text-center text-xs font-medium text-slate-600">
-                  <div><i class="fa-solid fa-bed mr-1"></i>${p.quartos} qtos</div>
-                  <div><i class="fa-solid fa-bath mr-1"></i>${p.banheiros} ban</div>
-                  <div><i class="fa-solid fa-ruler-combined mr-1"></i>${p.area} m²</div>
+        if (countEl) {
+          countEl.textContent = `${data.length} ${data.length === 1 ? 'imóvel' : 'imóveis'}`;
+        }
+
+        if (!Array.isArray(data) || data.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full bg-white border border-sand-200 rounded-2xl p-10 text-center text-sm text-stone-500">
+              Nenhum imóvel cadastrado ainda. Use o formulário acima para publicar o primeiro.
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = data.map(p => {
+          const safeTitle = escapeHTML(p.titulo);
+          const safeType = escapeHTML(p.tipo);
+          const safePurpose = escapeHTML(p.finalidade);
+          const safeAddress = escapeHTML(p.endereco);
+          const safeImg = escapeHTML(p.imagem_url);
+          const priceFormatted = Number(p.preco || 0).toLocaleString('pt-BR', {
+            style: 'currency',
+            currency: 'BRL',
+            maximumFractionDigits: 0
+          });
+
+          return `
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-sand-200 flex flex-col justify-between">
+              <div>
+                <img src="${safeImg}" alt="${safeTitle}" loading="lazy" class="w-full h-48 object-cover bg-sand-100">
+                <div class="p-5">
+                  <div class="flex justify-between items-center mb-1.5 gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-brass-600">${safeType} &bull; ${safePurpose}</span>
+                    <span class="text-base font-extrabold text-stone-900">${escapeHTML(priceFormatted)}</span>
+                  </div>
+                  <h3 class="font-bold text-stone-900 text-base line-clamp-1">${safeTitle}</h3>
+                  <p class="text-xs text-stone-500 mt-1 line-clamp-1">
+                    <i class="fa-solid fa-location-dot text-forest-700 mr-1"></i>${safeAddress}
+                  </p>
+                  <div class="mt-4 pt-3 border-t border-sand-100 grid grid-cols-3 gap-2 text-center text-xs font-medium text-stone-600">
+                    <div><i class="fa-solid fa-bed mr-1 text-stone-400"></i>${Number(p.quartos || 0)} qtos</div>
+                    <div><i class="fa-solid fa-bath mr-1 text-stone-400"></i>${Number(p.banheiros || 0)} ban</div>
+                    <div><i class="fa-solid fa-ruler-combined mr-1 text-stone-400"></i>${Number(p.area || 0)} m²</div>
+                  </div>
                 </div>
               </div>
+              <div class="p-5 pt-0">
+                <button type="button" onclick="deleteProperty(${Number(p.id)})" class="w-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/70 font-semibold text-xs py-2.5 rounded-xl transition">
+                  Remover Imóvel
+                </button>
+              </div>
             </div>
-            <div class="p-4 pt-0">
-              <button onclick="deleteProperty(${p.id})" class="w-full bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs py-2 rounded transition">
-                Remover Imóvel
-              </button>
-            </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       } catch (err) {
-        console.error('Erro ao carregar imóveis');
+        showAlert('Não foi possível carregar os imóveis da API.', false, 'panel-alert');
       }
     }
 
     async function handleCreateProperty(e) {
       e.preventDefault();
       const token = localStorage.getItem('token');
-      
+      const btn = document.getElementById('btn-create-submit');
+
       const payload = {
-        titulo: document.getElementById('imov-titulo').value,
+        titulo: document.getElementById('imov-titulo').value.trim(),
         tipo: document.getElementById('imov-tipo').value,
         finalidade: document.getElementById('imov-finalidade').value,
         preco: parseFloat(document.getElementById('imov-preco').value),
-        endereco: document.getElementById('imov-endereco').value,
-        quartos: parseInt(document.getElementById('imov-quartos').value),
-        banheiros: parseInt(document.getElementById('imov-banheiros').value),
-        vagas: parseInt(document.getElementById('imov-vagas').value),
+        endereco: document.getElementById('imov-endereco').value.trim(),
+        quartos: parseInt(document.getElementById('imov-quartos').value, 10),
+        banheiros: parseInt(document.getElementById('imov-banheiros').value, 10),
+        vagas: parseInt(document.getElementById('imov-vagas').value, 10),
         area: parseFloat(document.getElementById('imov-area').value),
-        imagem_url: document.getElementById('imov-imagem').value,
-        descricao: document.getElementById('imov-descricao').value
+        imagem_url: document.getElementById('imov-imagem').value.trim(),
+        descricao: document.getElementById('imov-descricao').value.trim()
       };
+
+      btn.disabled = true;
+      btn.textContent = 'Publicando...';
 
       try {
         const res = await fetch(`${API_URL}/imoveis`, {
@@ -303,16 +433,31 @@
           body: JSON.stringify(payload)
         });
 
-        if (res.ok) {
-          e.target.reset();
-          loadProperties();
+        if (res.status === 401) {
+          logout();
+          showAlert('Sua sessão expirou. Faça login novamente.', false, 'auth-alert');
+          return;
         }
+
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.detail || 'Erro ao cadastrar imóvel.');
+        }
+
+        e.target.reset();
+        showAlert('Imóvel publicado com sucesso!', true, 'panel-alert');
+        loadProperties();
       } catch (err) {
-        console.error('Erro ao criar imóvel');
+        showAlert(err.message, false, 'panel-alert');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Publicar Imóvel';
       }
     }
 
     async function deleteProperty(id) {
+      if (!confirm('Deseja realmente remover este imóvel?')) return;
+
       const token = localStorage.getItem('token');
       try {
         const res = await fetch(`${API_URL}/imoveis/${id}`, {
@@ -320,13 +465,22 @@
           headers: { 'Authorization': `Bearer ${token}` }
         });
 
-        if (res.ok) loadProperties();
+        if (res.status === 401) {
+          logout();
+          showAlert('Sua sessão expirou. Faça login novamente.', false, 'auth-alert');
+          return;
+        }
+
+        if (!res.ok) throw new Error('Não foi possível remover o imóvel.');
+
+        showAlert('Imóvel removido.', true, 'panel-alert');
+        loadProperties();
       } catch (err) {
-        console.error('Erro ao remover imóvel');
+        showAlert(err.message, false, 'panel-alert');
       }
     }
 
-    window.onload = checkAuth;
+    document.addEventListener('DOMContentLoaded', checkAuth);
   </script>
 </body>
 </html>

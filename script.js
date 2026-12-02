@@ -1,4 +1,3 @@
-// Mock Database Inicial de Imóveis
 const INITIAL_PROPERTIES = [
   {
     id: 1,
@@ -14,7 +13,7 @@ const INITIAL_PROPERTIES = [
     area: 142,
     featured: true,
     image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80",
-    description: "Lindo apartamento reformado, vista total para o mar, varanda gourmet com churrasqueira, móveis planejados em todos os ambientes e condomínio com área de lazer completa."
+    description: "Apartamento reformado com vista para o mar, varanda gourmet, móveis planejados e condomínio com lazer completo."
   },
   {
     id: 2,
@@ -30,7 +29,7 @@ const INITIAL_PROPERTIES = [
     area: 380,
     featured: true,
     image: "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80",
-    description: "Casa neoclássica moderna com pé direito duplo, suíte master com closet e hidromassagem, piscina aquecida com borda infinita e energia solar instalada."
+    description: "Projeto moderno com pé direito duplo, suíte master com closet, piscina e energia solar."
   },
   {
     id: 3,
@@ -46,11 +45,11 @@ const INITIAL_PROPERTIES = [
     area: 290,
     featured: true,
     image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
-    description: "Exclusiva cobertura duplex com terraço privativo, jacuzzi ao ar livre e vista panorâmica 360° da cidade. Acabamentos em mármore e madeira nobre."
+    description: "Cobertura duplex com terraço privativo, spa externo e vista ampla da região."
   },
   {
     id: 4,
-    title: "Apartamento Studio Moderno proximo ao Metrô",
+    title: "Apartamento Studio Moderno Próximo ao Metrô",
     type: "Apartamento",
     purpose: "Aluguel",
     price: 3200,
@@ -62,7 +61,7 @@ const INITIAL_PROPERTIES = [
     area: 45,
     featured: false,
     image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80",
-    description: "Studio totalmente mobiliado e decorado por arquiteto, ar-condicionado, varanda integrada e infraestrutura completa de coworking e academia no prédio."
+    description: "Studio mobiliado, varanda integrada, coworking e academia no condomínio."
   },
   {
     id: 5,
@@ -70,7 +69,7 @@ const INITIAL_PROPERTIES = [
     type: "Terreno",
     purpose: "Venda",
     price: 650000,
-    address: "Av. das Palmeiras, Lote 12 - Quinta da Baroneza, Bragança Paulista - SP",
+    address: "Av. das Palmeiras, Lote 12 - Bragança Paulista - SP",
     city: "Bragança Paulista",
     bedrooms: 0,
     bathrooms: 0,
@@ -78,11 +77,11 @@ const INITIAL_PROPERTIES = [
     area: 800,
     featured: false,
     image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80",
-    description: "Excelente terreno pronto para construir, topografia plana, localizado na área mais alta do condomínio com vista privilegiada para o vale."
+    description: "Terreno plano pronto para construir em condomínio fechado com segurança e lazer."
   },
   {
     id: 6,
-    title: "Casa Achechegante com Quintal e Piscina",
+    title: "Casa Aconchegante com Quintal e Piscina",
     type: "Casa",
     purpose: "Aluguel",
     price: 7500,
@@ -94,45 +93,102 @@ const INITIAL_PROPERTIES = [
     area: 210,
     featured: false,
     image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80",
-    description: "Charmosa casa de bairro em rua silenciosa e arborizada. Amplo quintal verde com piscina, área gourmet com churrasqueira e espaço pet."
+    description: "Casa em rua arborizada com quintal amplo, piscina e área gourmet."
   }
 ];
 
-// Estados da Aplicação
-let properties = [...INITIAL_PROPERTIES];
-let favorites = JSON.parse(localStorage.getItem('imobprime_favorites')) || [];
+const WHATSAPP_NUMBER = "5511999998888";
+
+function loadFavorites() {
+  try {
+    const raw = localStorage.getItem('imobprime_favorites');
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return [...new Set(parsed.map(id => Number(id)).filter(id => Number.isInteger(id) && id > 0))];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveFavorites() {
+  try {
+    localStorage.setItem('imobprime_favorites', JSON.stringify(favorites));
+  } catch (_) {}
+}
+
+function escapeHTML(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+let toastTimer = null;
+function showToast(message, isAdded = true) {
+  const toast = document.getElementById('toast');
+  const text = document.getElementById('toast-text');
+  const icon = document.getElementById('toast-icon');
+  if (!toast || !text || !icon) return;
+
+  text.textContent = message;
+  icon.className = isAdded
+    ? 'fa-solid fa-heart text-rose-500'
+    : 'fa-regular fa-heart text-slate-400';
+
+  toast.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.add('hidden');
+  }, 2200);
+}
+
+const properties = [...INITIAL_PROPERTIES];
+let favorites = loadFavorites();
 let currentFilterPurpose = '';
 let currentFilterBedrooms = 0;
 
-// Inicialização
-window.onload = function() {
+document.addEventListener('DOMContentLoaded', () => {
   updateFavoritesBadge();
   renderFeaturedProperties();
+  syncPriceSliderForPurpose();
   applyFilters();
+  renderFavorites();
   calculateFinancing();
-};
 
-// Alternar Navegação entre telas (SPA pattern)
+  const modal = document.getElementById('property-modal');
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+});
+
 function navigateTo(viewName) {
   document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
   const targetView = document.getElementById(`view-${viewName}`);
-  if(targetView) {
-    targetView.classList.add('active');
-  }
+  if (targetView) targetView.classList.add('active');
 
-  // Atualiza estilo dos botões da navbar
   document.querySelectorAll('.nav-btn').forEach(btn => {
-    btn.classList.remove('text-emerald-400');
+    btn.classList.remove('bg-brand-600', 'text-white');
     btn.classList.add('text-slate-300');
   });
+
   const activeBtn = document.getElementById(`nav-${viewName}`);
-  if(activeBtn) {
-    activeBtn.classList.add('text-emerald-400');
+  if (activeBtn) {
+    activeBtn.classList.add('bg-brand-600', 'text-white');
     activeBtn.classList.remove('text-slate-300');
   }
 
-  if(viewName === 'favorites') {
+  if (viewName === 'favorites') {
     renderFavorites();
+  } else if (viewName === 'catalog') {
+    applyFilters();
+  } else if (viewName === 'home') {
+    renderFeaturedProperties();
   }
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -140,209 +196,250 @@ function navigateTo(viewName) {
 
 function toggleMobileMenu() {
   const menu = document.getElementById('mobile-menu');
-  menu.classList.toggle('hidden');
+  const btn = document.getElementById('mobile-menu-btn');
+  if (!menu) return;
+  const isHidden = menu.classList.toggle('hidden');
+  btn?.setAttribute('aria-expanded', String(!isHidden));
 }
 
 document.getElementById('mobile-menu-btn')?.addEventListener('click', toggleMobileMenu);
 
-// Formatação Financeira
 function formatCurrency(val) {
-  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(val);
+  const num = Number(val);
+  if (!Number.isFinite(num)) return 'R$ 0';
+  return new Intl.NumberFormat('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+    maximumFractionDigits: 0
+  }).format(num);
 }
 
-// Gerenciamento de Favoritos
 function toggleFavorite(id, event) {
-  if(event) event.stopPropagation();
-  
-  const index = favorites.indexOf(id);
-  if(index === -1) {
-    favorites.push(id);
+  if (event) event.stopPropagation();
+
+  const numericId = Number(id);
+  const idx = favorites.indexOf(numericId);
+  let added = false;
+
+  if (idx === -1) {
+    favorites.push(numericId);
+    added = true;
   } else {
-    favorites.splice(index, 1);
+    favorites.splice(idx, 1);
   }
 
-  localStorage.setItem('imobprime_favorites', JSON.stringify(favorites));
+  saveFavorites();
   updateFavoritesBadge();
-  
-  // Re-renderizar conforme visualização ativa
   renderFeaturedProperties();
   applyFilters();
-  if(document.getElementById('view-favorites').classList.contains('active')) {
-    renderFavorites();
-  }
+  renderFavorites();
+
+  showToast(added ? 'Adicionado aos favoritos' : 'Removido dos favoritos', added);
 }
 
 function updateFavoritesBadge() {
-  const badges = [document.getElementById('fav-badge'), document.getElementById('fav-badge-mobile')];
+  const badges = [
+    document.getElementById('fav-badge'),
+    document.getElementById('fav-badge-mobile')
+  ];
   badges.forEach(badge => {
-    if(badge) {
-      badge.textContent = favorites.length;
-      if(favorites.length > 0) {
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
-    }
+    if (!badge) return;
+    badge.textContent = String(favorites.length);
+    badge.classList.toggle('hidden', favorites.length === 0);
   });
 }
 
 function createPropertyCardHTML(property) {
-  const isFav = favorites.includes(property.id);
-  const formattedPrice = property.purpose === 'Aluguel' 
-    ? `${formatCurrency(property.price)} / mês` 
+  const numericId = Number(property.id);
+  const isFav = favorites.includes(numericId);
+  const formattedPrice = property.purpose === 'Aluguel'
+    ? `${formatCurrency(property.price)}/mês`
     : formatCurrency(property.price);
 
+  const safeTitle = escapeHTML(property.title);
+  const safeType = escapeHTML(property.type);
+  const safePurpose = escapeHTML(property.purpose);
+  const safeAddress = escapeHTML(property.address);
+  const safeImage = escapeHTML(property.image);
+  const safePrice = escapeHTML(formattedPrice);
+
   return `
-    <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/80 flex flex-col justify-between group">
+    <article class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-slate-200/80 flex flex-col justify-between group">
       <div>
         <div class="relative h-48 overflow-hidden bg-slate-100">
-          <img src="${property.image}" alt="${property.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-          <span class="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md">
-            ${property.purpose}
+          <img src="${safeImage}" alt="${safeTitle}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <span class="absolute top-3 left-3 bg-slate-950/80 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg">
+            ${safePurpose}
           </span>
-          <button onclick="toggleFavorite(${property.id}, event)" class="absolute top-3 right-3 w-9 h-9 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow transition-all text-slate-400 hover:text-rose-500">
-            <i class="fa-${isFav ? 'solid text-rose-500' : 'regular'} fa-heart text-base"></i>
+          <button type="button" aria-label="${isFav ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}" onclick="toggleFavorite(${numericId}, event)" class="absolute top-3 right-3 w-9 h-9 bg-white/95 hover:bg-white rounded-full flex items-center justify-center shadow-sm transition-transform active:scale-95">
+            <i class="fa-${isFav ? 'solid text-rose-500' : 'regular text-slate-500'} fa-heart text-sm"></i>
           </button>
         </div>
 
         <div class="p-5">
-          <div class="text-xs font-semibold text-emerald-600 uppercase tracking-wider mb-1">${property.type}</div>
-          <h3 class="font-bold text-slate-800 text-lg line-clamp-1 group-hover:text-emerald-600 transition-colors">${property.title}</h3>
+          <span class="text-[11px] font-bold text-brand-700 uppercase tracking-wider">${safeType}</span>
+          <h3 class="font-bold text-slate-900 text-base mt-0.5 line-clamp-1">${safeTitle}</h3>
           <p class="text-slate-500 text-xs mt-1 line-clamp-1 flex items-center">
             <i class="fa-solid fa-location-dot text-slate-400 mr-1.5"></i>
-            ${property.address}
+            ${safeAddress}
           </p>
 
-          <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-center text-slate-600 text-xs font-medium">
-            ${property.bedrooms > 0 ? `<div><i class="fa-solid fa-bed text-slate-400 mr-1"></i>${property.bedrooms} qtos</div>` : ''}
-            ${property.bathrooms > 0 ? `<div><i class="fa-solid fa-bath text-slate-400 mr-1"></i>${property.bathrooms} ban</div>` : ''}
-            <div><i class="fa-solid fa-ruler-combined text-slate-400 mr-1"></i>${property.area} m²</div>
+          <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between text-slate-600 text-xs font-medium">
+            <span>${property.bedrooms > 0 ? `<i class="fa-solid fa-bed text-slate-400 mr-1"></i>${Number(property.bedrooms)} qtos` : '—'}</span>
+            <span>${property.bathrooms > 0 ? `<i class="fa-solid fa-bath text-slate-400 mr-1"></i>${Number(property.bathrooms)} ban` : '—'}</span>
+            <span><i class="fa-solid fa-ruler-combined text-slate-400 mr-1"></i>${Number(property.area)} m²</span>
           </div>
         </div>
       </div>
 
-      <div class="p-5 pt-0 flex items-center justify-between border-t border-slate-50 mt-2">
+      <div class="px-5 py-4 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between gap-2">
         <div>
-          <span class="text-[10px] text-slate-400 block font-medium">Valor</span>
-          <span class="text-lg font-extrabold text-slate-900">${formattedPrice}</span>
+          <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold block">Valor</span>
+          <span class="text-base font-extrabold text-slate-900">${safePrice}</span>
         </div>
-        <button onclick="openModal(${property.id})" class="bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 font-semibold text-xs px-3.5 py-2 rounded-lg transition-colors">
-          Ver Detalhes
+        <button type="button" onclick="openModal(${numericId})" class="bg-white hover:bg-brand-600 text-slate-800 hover:text-white border border-slate-200 hover:border-brand-600 font-bold text-xs px-3.5 py-2 rounded-xl transition-colors">
+          Detalhes
         </button>
       </div>
-    </div>
+    </article>
   `;
 }
 
 function renderFeaturedProperties() {
   const container = document.getElementById('featured-grid');
-  if(!container) return;
+  if (!container) return;
   const featured = properties.filter(p => p.featured);
   container.innerHTML = featured.map(p => createPropertyCardHTML(p)).join('');
 }
 
+function syncPriceSliderForPurpose() {
+  const slider = document.getElementById('filter-price');
+  if (!slider) return;
+
+  if (currentFilterPurpose === 'Aluguel') {
+    slider.min = '500';
+    slider.max = '25000';
+    slider.step = '500';
+    slider.value = '25000';
+  } else {
+    slider.min = '1000';
+    slider.max = '5000000';
+    slider.step = '50000';
+    slider.value = '5000000';
+  }
+  updatePriceDisplay();
+}
+
 function executeHeroSearch() {
-  const purpose = document.getElementById('hero-purpose').value;
-  const type = document.getElementById('hero-type').value;
-  const location = document.getElementById('hero-location').value;
+  const purpose = document.getElementById('hero-purpose')?.value || '';
+  const type = document.getElementById('hero-type')?.value || '';
+  const location = document.getElementById('hero-location')?.value || '';
 
-  if(purpose) setPurposeFilter(purpose);
-  if(type) document.getElementById('filter-type').value = type;
-  if(location) document.getElementById('filter-search').value = location;
+  const typeSelect = document.getElementById('filter-type');
+  const searchInput = document.getElementById('filter-search');
+  if (typeSelect) typeSelect.value = type;
+  if (searchInput) searchInput.value = location;
 
+  setPurposeFilter(purpose);
   navigateTo('catalog');
-  applyFilters();
 }
 
 function setPurposeFilter(purpose) {
+  const purposeChanged = currentFilterPurpose !== purpose;
   currentFilterPurpose = purpose;
+
   document.querySelectorAll('.filter-purpose-btn').forEach(btn => {
-    btn.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
-    btn.classList.add('bg-slate-50', 'text-slate-600', 'border-slate-200');
+    btn.className = 'filter-purpose-btn py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all';
   });
 
   let activeBtnId = 'btn-purpose-all';
-  if(purpose === 'Venda') activeBtnId = 'btn-purpose-venda';
-  if(purpose === 'Aluguel') activeBtnId = 'btn-purpose-aluguel';
+  if (purpose === 'Venda') activeBtnId = 'btn-purpose-venda';
+  if (purpose === 'Aluguel') activeBtnId = 'btn-purpose-aluguel';
 
   const activeBtn = document.getElementById(activeBtnId);
-  if(activeBtn) {
-    activeBtn.classList.remove('bg-slate-50', 'text-slate-600', 'border-slate-200');
-    activeBtn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+  if (activeBtn) {
+    activeBtn.className = 'filter-purpose-btn py-1.5 text-xs font-bold rounded-lg bg-white text-slate-900 shadow-sm transition-all';
   }
 
+  if (purposeChanged) {
+    syncPriceSliderForPurpose();
+  }
   applyFilters();
 }
 
 function setBedroomsFilter(count) {
   currentFilterBedrooms = count;
   document.querySelectorAll('.filter-bed-btn').forEach((btn, idx) => {
-    if(idx === count) {
-      btn.classList.remove('bg-slate-50', 'text-slate-600', 'border-slate-200');
-      btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
-    } else {
-      btn.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
-      btn.classList.add('bg-slate-50', 'text-slate-600', 'border-slate-200');
-    }
+    const isSelected = idx === count;
+    btn.className = isSelected
+      ? 'filter-bed-btn py-1.5 border border-brand-600 bg-brand-600 text-white rounded-lg text-xs font-bold transition-all'
+      : 'filter-bed-btn py-1.5 border border-slate-200 bg-slate-50 text-slate-600 rounded-lg text-xs font-semibold transition-all';
   });
   applyFilters();
 }
 
 function updatePriceDisplay() {
-  const priceVal = document.getElementById('filter-price').value;
-  document.getElementById('price-limit-display').textContent = `Até ${formatCurrency(priceVal)}`;
+  const slider = document.getElementById('filter-price');
+  const display = document.getElementById('price-limit-display');
+  if (!slider || !display) return;
+  display.textContent = `Até ${formatCurrency(slider.value)}`;
 }
 
 function resetFilters() {
-  document.getElementById('filter-search').value = '';
-  document.getElementById('filter-type').value = '';
-  document.getElementById('filter-price').value = 5000000;
-  updatePriceDisplay();
+  const searchEl = document.getElementById('filter-search');
+  const typeEl = document.getElementById('filter-type');
+  if (searchEl) searchEl.value = '';
+  if (typeEl) typeEl.value = '';
+  currentFilterPurpose = '';
+  currentFilterBedrooms = 0;
+  syncPriceSliderForPurpose();
   setPurposeFilter('');
   setBedroomsFilter(0);
 }
 
 function applyFilters() {
-  const keyword = document.getElementById('filter-search')?.value.toLowerCase() || '';
+  const keyword = (document.getElementById('filter-search')?.value || '').trim().toLowerCase();
   const type = document.getElementById('filter-type')?.value || '';
-  const maxPrice = parseFloat(document.getElementById('filter-price')?.value) || 5000000;
+  const maxPrice = Number(document.getElementById('filter-price')?.value ?? Infinity);
   const sortBy = document.getElementById('catalog-sort')?.value || 'recent';
 
-  let filtered = properties.filter(p => {
-    const matchesKeyword = p.title.toLowerCase().includes(keyword) || 
-                           p.address.toLowerCase().includes(keyword) || 
-                           p.description.toLowerCase().includes(keyword);
-    const matchesType = type === '' || p.type === type;
-    const matchesPurpose = currentFilterPurpose === '' || p.purpose === currentFilterPurpose;
+  const filtered = properties.filter(p => {
+    const matchesKeyword = !keyword ||
+      p.title.toLowerCase().includes(keyword) ||
+      p.address.toLowerCase().includes(keyword) ||
+      (p.city || '').toLowerCase().includes(keyword) ||
+      p.description.toLowerCase().includes(keyword);
+
+    const matchesType = !type || p.type === type;
+    const matchesPurpose = !currentFilterPurpose || p.purpose === currentFilterPurpose;
     const matchesPrice = p.price <= maxPrice;
     const matchesBedrooms = p.bedrooms >= currentFilterBedrooms;
 
     return matchesKeyword && matchesType && matchesPurpose && matchesPrice && matchesBedrooms;
   });
 
-  // Ordenação
-  if(sortBy === 'price-asc') {
+  if (sortBy === 'price-asc') {
     filtered.sort((a, b) => a.price - b.price);
-  } else if(sortBy === 'price-desc') {
+  } else if (sortBy === 'price-desc') {
     filtered.sort((a, b) => b.price - a.price);
   } else {
-    filtered.sort((a, b) => b.id - a.id);
+    filtered.sort((a, b) => a.id - b.id);
   }
 
   const grid = document.getElementById('catalog-grid');
   const countDisplay = document.getElementById('catalog-count');
 
-  if(countDisplay) {
-    countDisplay.textContent = `${filtered.length} imóveis encontrados`;
+  if (countDisplay) {
+    countDisplay.textContent = `${filtered.length} ${filtered.length === 1 ? 'imóvel' : 'imóveis'}`;
   }
 
-  if(grid) {
-    if(filtered.length === 0) {
+  if (grid) {
+    if (filtered.length === 0) {
       grid.innerHTML = `
         <div class="col-span-full py-12 text-center bg-white rounded-2xl border border-dashed border-slate-300">
-          <i class="fa-solid fa-building-circle-xmark text-4xl text-slate-300 mb-3"></i>
-          <p class="font-bold text-slate-700">Nenhum imóvel encontrado</p>
-          <p class="text-xs text-slate-400 mt-1">Tente ajustar seus filtros para obter resultados.</p>
+          <i class="fa-solid fa-building-circle-xmark text-3xl text-slate-300 mb-2"></i>
+          <p class="font-bold text-slate-800 text-sm">Nenhum imóvel encontrado</p>
+          <p class="text-xs text-slate-400 mt-1">Ajuste os filtros para ampliar os resultados.</p>
         </div>
       `;
     } else {
@@ -354,9 +451,12 @@ function applyFilters() {
 function renderFavorites() {
   const grid = document.getElementById('favorites-grid');
   const emptyState = document.getElementById('favorites-empty');
-  const favProperties = properties.filter(p => favorites.includes(p.id));
+  if (!grid || !emptyState) return;
 
-  if(favProperties.length === 0) {
+  const favSet = new Set(favorites.map(id => Number(id)));
+  const favProperties = properties.filter(p => favSet.has(Number(p.id)));
+
+  if (favProperties.length === 0) {
     grid.innerHTML = '';
     emptyState.classList.remove('hidden');
   } else {
@@ -366,11 +466,11 @@ function renderFavorites() {
 }
 
 function calculateFinancing() {
-  const propVal = parseFloat(document.getElementById('sim-property-value').value) || 0;
-  const downPay = parseFloat(document.getElementById('sim-down-payment').value) || 0;
-  const years = parseInt(document.getElementById('sim-years').value) || 1;
-  const annualRate = parseFloat(document.getElementById('sim-interest').value) || 0;
-  const system = document.getElementById('sim-system').value;
+  const propVal = Math.max(0, parseFloat(document.getElementById('sim-property-value')?.value) || 0);
+  const downPay = Math.max(0, parseFloat(document.getElementById('sim-down-payment')?.value) || 0);
+  const years = Math.min(35, Math.max(1, parseInt(document.getElementById('sim-years')?.value, 10) || 1));
+  const annualRate = Math.max(0, parseFloat(document.getElementById('sim-interest')?.value) || 0);
+  const system = document.getElementById('sim-system')?.value || 'SAC';
 
   const financedAmount = Math.max(0, propVal - downPay);
   const months = years * 12;
@@ -380,18 +480,16 @@ function calculateFinancing() {
   let lastPayment = 0;
   let totalInterest = 0;
 
-  if(financedAmount > 0 && months > 0) {
-    if(system === 'SAC') {
+  if (financedAmount > 0 && months > 0) {
+    if (system === 'SAC') {
       const amortization = financedAmount / months;
       firstPayment = amortization + (financedAmount * monthlyRate);
       lastPayment = amortization + (amortization * monthlyRate);
-      
-      // Total juros no SAC
       totalInterest = ((financedAmount * monthlyRate) + (amortization * monthlyRate)) * months / 2;
     } else {
-      // PRICE
-      if(monthlyRate > 0) {
-        firstPayment = financedAmount * (monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate, months) - 1);
+      if (monthlyRate > 0) {
+        const factor = Math.pow(1 + monthlyRate, months);
+        firstPayment = financedAmount * (monthlyRate * factor) / (factor - 1);
       } else {
         firstPayment = financedAmount / months;
       }
@@ -411,8 +509,8 @@ function calculateFinancing() {
 }
 
 function openModal(id) {
-  const property = properties.find(p => p.id === id);
-  if(!property) return;
+  const property = properties.find(p => Number(p.id) === Number(id));
+  if (!property) return;
 
   document.getElementById('modal-property-id').value = property.id;
   document.getElementById('modal-image').src = property.image;
@@ -420,36 +518,55 @@ function openModal(id) {
   document.getElementById('modal-type').textContent = property.type;
   document.getElementById('modal-title').textContent = property.title;
   document.getElementById('modal-address').querySelector('span').textContent = property.address;
-  
-  const formattedPrice = property.purpose === 'Aluguel' 
-    ? `${formatCurrency(property.price)} / mês` 
+
+  const formattedPrice = property.purpose === 'Aluguel'
+    ? `${formatCurrency(property.price)}/mês`
     : formatCurrency(property.price);
   document.getElementById('modal-price').textContent = formattedPrice;
 
-  document.getElementById('modal-bedrooms').textContent = property.bedrooms > 0 ? `${property.bedrooms} Quartos` : 'N/A';
-  document.getElementById('modal-bathrooms').textContent = property.bathrooms > 0 ? `${property.bathrooms} Banheiros` : 'N/A';
+  document.getElementById('modal-bedrooms').textContent = property.bedrooms > 0 ? `${property.bedrooms} Quartos` : '—';
+  document.getElementById('modal-bathrooms').textContent = property.bathrooms > 0 ? `${property.bathrooms} Banheiros` : '—';
   document.getElementById('modal-garage').textContent = property.garage > 0 ? `${property.garage} Vagas` : 'Sem vaga';
   document.getElementById('modal-area').textContent = `${property.area} m²`;
   document.getElementById('modal-description').textContent = property.description;
 
-  // Reseta Form de Contato
-  document.getElementById('contact-form').reset();
-  document.getElementById('contact-form').classList.remove('hidden');
-  document.getElementById('contact-success').classList.add('hidden');
+  const waText = encodeURIComponent(`Olá! Tenho interesse no imóvel: ${property.title} (${formattedPrice}).`);
+  const waLink = document.getElementById('modal-whatsapp-link');
+  if (waLink) waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
 
-  document.getElementById('property-modal').classList.remove('hidden');
+  document.getElementById('contact-form')?.reset();
+  document.getElementById('contact-form')?.classList.remove('hidden');
+  document.getElementById('contact-success')?.classList.add('hidden');
+
+  document.getElementById('property-modal')?.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
 }
 
 function closeModal() {
-  document.getElementById('property-modal').classList.add('hidden');
-  document.body.style.overflow = 'auto';
+  document.getElementById('property-modal')?.classList.add('hidden');
+  document.body.style.overflow = '';
 }
 
 function handleContactSubmit(e) {
   e.preventDefault();
-  
-  // Simula envio de contato/proposta
-  document.getElementById('contact-form').classList.add('hidden');
-  document.getElementById('contact-success').classList.remove('hidden');
+
+  const lead = {
+    propertyId: Number(document.getElementById('modal-property-id')?.value) || null,
+    name: (document.getElementById('lead-name')?.value || '').trim(),
+    phone: (document.getElementById('lead-phone')?.value || '').trim(),
+    email: (document.getElementById('lead-email')?.value || '').trim(),
+    message: (document.getElementById('lead-message')?.value || '').trim(),
+    createdAt: new Date().toISOString()
+  };
+
+  if (!lead.name || !lead.phone || !lead.email) return;
+
+  try {
+    const existing = JSON.parse(localStorage.getItem('imobprime_leads') || '[]');
+    existing.push(lead);
+    localStorage.setItem('imobprime_leads', JSON.stringify(existing));
+  } catch (_) {}
+
+  document.getElementById('contact-form')?.classList.add('hidden');
+  document.getElementById('contact-success')?.classList.remove('hidden');
 }

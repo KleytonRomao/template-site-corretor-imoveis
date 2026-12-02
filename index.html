@@ -3,131 +3,253 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ImobPrime - Plataforma Imobiliária</title>
-  
-  <!-- Tailwind CSS CDN -->
+  <title>Camila Andrade | Corretora de Imóveis — CRECI 123456-F</title>
+
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Font Awesome CDN -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            sand: {
+              50: '#FAF8F5',
+              100: '#F3EFEA',
+              200: '#E6DFD5',
+            },
+            forest: {
+              700: '#24473A',
+              800: '#1B362C',
+              900: '#12241D',
+            },
+            brass: {
+              500: '#B8894A',
+              600: '#9E7238',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <!-- Google Fonts (Inter) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Estilos Personalizados -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between">
+<body class="bg-sand-50 text-stone-800 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-forest-800 selection:text-white">
 
-  <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        
-        <!-- Logo -->
-        <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('home')">
-          <div class="w-10 h-10 bg-emerald-600 rounded-lg flex items-center justify-center shadow-lg shadow-emerald-600/30">
-            <i class="fa-solid fa-building text-white text-xl"></i>
-          </div>
-          <div>
-            <span class="text-2xl font-bold tracking-tight text-white">Imob<span class="text-emerald-500">Prime</span></span>
-            <span class="block text-[10px] text-slate-400 -mt-1 tracking-wider uppercase font-semibold">Soluções Imobiliárias</span>
-          </div>
-        </div>
+  <!-- Cabeçalho Limpo e Pessoal -->
+  <header class="sticky top-0 z-40 bg-sand-50/90 backdrop-blur-md border-b border-sand-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-4">
 
-        <!-- Links Desktop -->
-        <nav class="hidden md:flex items-center space-x-8">
-          <button onclick="navigateTo('home')" class="nav-btn font-medium hover:text-emerald-400 transition-colors flex items-center space-x-2 text-emerald-400" id="nav-home">
-            <i class="fa-solid fa-house text-sm"></i>
-            <span>Início</span>
+        <!-- Assinatura Pessoal -->
+        <button type="button" onclick="navigateTo('home')" class="text-left group focus:outline-none">
+          <span class="font-serif text-xl sm:text-2xl font-bold text-stone-900 tracking-tight block leading-none group-hover:text-forest-800 transition-colors">
+            Camila Andrade
+          </span>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-stone-500 font-semibold mt-1 block">
+            Corretora de Imóveis &bull; CRECI 123456-F
+          </span>
+        </button>
+
+        <!-- Navegação Desktop -->
+        <nav class="hidden md:flex items-center space-x-7">
+          <button type="button" onclick="navigateTo('home')" id="nav-home" class="nav-btn text-sm font-semibold text-forest-800 border-b-2 border-forest-800 pb-1 transition-all">
+            Início
           </button>
-          <button onclick="navigateTo('catalog')" class="nav-btn font-medium hover:text-emerald-400 transition-colors flex items-center space-x-2 text-slate-300" id="nav-catalog">
-            <i class="fa-solid fa-magnifying-glass text-sm"></i>
-            <span>Buscar Imóveis</span>
+          <button type="button" onclick="navigateTo('catalog')" id="nav-catalog" class="nav-btn text-sm font-medium text-stone-600 hover:text-stone-900 pb-1 border-b-2 border-transparent transition-all">
+            Imóveis
           </button>
-          <button onclick="navigateTo('simulator')" class="nav-btn font-medium hover:text-emerald-400 transition-colors flex items-center space-x-2 text-slate-300" id="nav-simulator">
-            <i class="fa-solid fa-calculator text-sm"></i>
-            <span>Simular Financiamento</span>
+          <button type="button" onclick="navigateTo('simulator')" id="nav-simulator" class="nav-btn text-sm font-medium text-stone-600 hover:text-stone-900 pb-1 border-b-2 border-transparent transition-all">
+            Simulador
           </button>
-          <button onclick="navigateTo('favorites')" class="nav-btn font-medium hover:text-emerald-400 transition-colors flex items-center space-x-2 text-slate-300 relative" id="nav-favorites">
-            <i class="fa-solid fa-heart text-sm"></i>
-            <span>Favoritos</span>
-            <span id="fav-badge" class="ml-1 bg-rose-500 text-white text-xs font-bold px-2 py-0.5 rounded-full hidden">0</span>
+          <button type="button" onclick="navigateTo('favorites')" id="nav-favorites" class="nav-btn text-sm font-medium text-stone-600 hover:text-stone-900 pb-1 border-b-2 border-transparent transition-all inline-flex items-center space-x-1.5">
+            <span>Salvos</span>
+            <span id="fav-badge" class="bg-forest-800 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full hidden">0</span>
           </button>
         </nav>
 
-        <!-- Botão Menu Mobile -->
-        <div class="md:hidden flex items-center">
-          <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none p-2">
-            <i class="fa-solid fa-bars text-2xl"></i>
-          </button>
+        <!-- CTA Direto -->
+        <div class="hidden sm:flex items-center">
+          <a href="https://wa.me/5511999998888?text=Ol%C3%A1%20Camila%2C%20vi%20seu%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20im%C3%B3vel." target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 bg-forest-800 hover:bg-forest-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full transition-colors">
+            <i class="fa-brands fa-whatsapp text-sm"></i>
+            <span>Falar comigo</span>
+          </a>
         </div>
+
+        <!-- Botão Mobile -->
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" class="md:hidden text-stone-700 p-2 rounded-lg hover:bg-sand-200/60">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
       </div>
     </div>
 
-    <!-- Menu Mobile Dropdown -->
-    <div id="mobile-menu" class="hidden md:hidden bg-slate-800 border-b border-slate-700 px-4 pt-2 pb-4 space-y-2">
-      <button onclick="navigateTo('home'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-md font-medium text-slate-200 hover:bg-slate-700 flex items-center space-x-3">
-        <i class="fa-solid fa-house w-5 text-emerald-400"></i>
-        <span>Início</span>
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-sand-50 border-t border-sand-200 px-4 py-4 space-y-2">
+      <button type="button" onclick="navigateTo('home'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-stone-800 hover:bg-sand-100">Início</button>
+      <button type="button" onclick="navigateTo('catalog'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-stone-800 hover:bg-sand-100">Imóveis</button>
+      <button type="button" onclick="navigateTo('simulator'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-stone-800 hover:bg-sand-100">Simulador</button>
+      <button type="button" onclick="navigateTo('favorites'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-stone-800 hover:bg-sand-100 flex items-center justify-between">
+        <span>Imóveis Salvos</span>
+        <span id="fav-badge-mobile" class="bg-forest-800 text-white text-xs font-bold px-2 py-0.5 rounded-full hidden">0</span>
       </button>
-      <button onclick="navigateTo('catalog'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-md font-medium text-slate-200 hover:bg-slate-700 flex items-center space-x-3">
-        <i class="fa-solid fa-magnifying-glass w-5 text-emerald-400"></i>
-        <span>Buscar Imóveis</span>
-      </button>
-      <button onclick="navigateTo('simulator'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-md font-medium text-slate-200 hover:bg-slate-700 flex items-center space-x-3">
-        <i class="fa-solid fa-calculator w-5 text-emerald-400"></i>
-        <span>Simular Financiamento</span>
-      </button>
-      <button onclick="navigateTo('favorites'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-md font-medium text-slate-200 hover:bg-slate-700 flex items-center justify-between">
-        <div class="flex items-center space-x-3">
-          <i class="fa-solid fa-heart w-5 text-rose-500"></i>
-          <span>Favoritos</span>
-        </div>
-        <span id="fav-badge-mobile" class="bg-rose-500 text-white text-xs font-bold px-2 py-0.5 rounded-full hidden">0</span>
-      </button>
+      <a href="https://wa.me/5511999998888?text=Ol%C3%A1%20Camila%2C%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer" class="mt-2 w-full inline-flex items-center justify-center space-x-2 bg-forest-800 text-white text-xs font-semibold py-3 rounded-xl">
+        <i class="fa-brands fa-whatsapp text-sm"></i>
+        <span>Conversar no WhatsApp</span>
+      </a>
     </div>
   </header>
 
-  <!-- Conteúdo Principal Dinâmico -->
   <main class="flex-grow">
-    
+
+    <!-- HOME: Layout Editorial Pessoal -->
     <section id="view-home" class="view-section active">
-      <!-- Hero Banner -->
-      <div class="relative bg-slate-900 py-20 lg:py-28 overflow-hidden">
-        <div class="absolute inset-0 z-0 opacity-40">
-          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80" alt="Imóvel de Luxo" class="w-full h-full object-cover">
-        </div>
-        <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-900/90 to-transparent z-10"></div>
-        
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
-          <div class="max-w-2xl">
-            <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full uppercase tracking-wider mb-4 border border-emerald-500/30">
-              Encontre o Seu Lugar
-            </span>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight mb-6">
-              O imóvel dos seus sonhos a um clique de distância.
-            </h1>
-            <p class="text-lg text-slate-300 mb-8 leading-relaxed">
-              Casas, apartamentos e coberturas exclusivas com atendimento personalizado e transparência em todas as etapas.
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 lg:pt-16 lg:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Coluna Texto + Busca -->
+          <div class="lg:col-span-7 space-y-6">
+            <p class="text-xs uppercase tracking-[0.2em] text-brass-600 font-bold">
+              Consultoria Imobiliária Personalizada
             </p>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold text-stone-900 leading-[1.1] tracking-tight">
+              Imóveis escolhidos a dedo, atendimento direto comigo.
+            </h1>
+            <p class="text-base sm:text-lg text-stone-600 leading-relaxed max-w-xl">
+              Sem robôs e sem repasse para dezenas de atendentes. Eu entendo o que você procura, filtro as melhores opções e acompanho cada etapa até a entrega das chaves.
+            </p>
+
+            <!-- Barra de Busca Minimalista -->
+            <div class="bg-white p-3 sm:p-4 rounded-2xl shadow-sm border border-sand-200">
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <div>
+                  <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">Objetivo</label>
+                  <select id="hero-purpose" class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 text-sm font-medium text-stone-800 focus:outline-none focus:border-forest-800">
+                    <option value="">Comprar ou Alugar</option>
+                    <option value="Venda">Comprar</option>
+                    <option value="Aluguel">Alugar</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">Tipo</label>
+                  <select id="hero-type" class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 text-sm font-medium text-stone-800 focus:outline-none focus:border-forest-800">
+                    <option value="">Todos</option>
+                    <option value="Apartamento">Apartamento</option>
+                    <option value="Casa">Casa</option>
+                    <option value="Cobertura">Cobertura</option>
+                    <option value="Terreno">Terreno</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">Onde</label>
+                  <input type="text" id="hero-location" placeholder="Bairro ou cidade" class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 text-sm text-stone-800 focus:outline-none focus:border-forest-800">
+                </div>
+                <div class="flex items-end">
+                  <button type="button" onclick="executeHeroSearch()" class="w-full bg-forest-800 hover:bg-forest-900 text-white font-semibold text-sm py-2.5 px-4 rounded-xl transition-colors">
+                    Buscar
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Credenciais Rápidas -->
+            <div class="pt-2 flex flex-wrap gap-6 text-xs text-stone-500">
+              <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-check text-forest-700"></i>
+                <span>Visitas acompanhadas</span>
+              </div>
+              <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-check text-forest-700"></i>
+                <span>Análise documental completa</span>
+              </div>
+              <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-check text-forest-700"></i>
+                <span>Suporte no financiamento</span>
+              </div>
+            </div>
           </div>
 
-          <!-- Quick Search Box -->
-          <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-2xl border border-slate-100 max-w-4xl">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Finalidade</label>
-                <select id="hero-purpose" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-                  <option value="">Todas</option>
-                  <option value="Venda">Comprar</option>
-                  <option value="Aluguel">Alugar</option>
-                </select>
+          <!-- Coluna Retrato da Corretora -->
+          <div class="lg:col-span-5">
+            <div class="relative max-w-md mx-auto">
+              <div class="aspect-[4/5] rounded-3xl overflow-hidden bg-sand-200 shadow-lg border border-sand-200">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80" alt="Camila Andrade — Corretora de Imóveis" fetchpriority="high" class="w-full h-full object-cover">
               </div>
+
+              <!-- Cartão Flutuante de Contato -->
+              <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-6 sm:right-6 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-md border border-sand-200 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-serif font-bold text-stone-900 text-base">Camila Andrade</p>
+                  <p class="text-xs text-stone-500">Especialista residencial &bull; CRECI 123456-F</p>
+                </div>
+                <a href="https://wa.me/5511999998888?text=Ol%C3%A1%20Camila%2C%20preciso%20de%20ajuda%20para%20encontrar%20um%20im%C3%B3vel." target="_blank" rel="noopener noreferrer" aria-label="Chamar Camila no WhatsApp" class="w-10 h-10 rounded-full bg-forest-800 hover:bg-forest-900 text-white flex items-center justify-center shrink-0 transition-colors">
+                  <i class="fa-brands fa-whatsapp text-lg"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Vitrine Curada -->
+      <div class="border-t border-sand-200 bg-white py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+            <div>
+              <span class="text-xs uppercase tracking-[0.18em] text-brass-600 font-bold">Minha Curadoria</span>
+              <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1">Oportunidades selecionadas</h2>
+            </div>
+            <button type="button" onclick="navigateTo('catalog')" class="text-sm font-semibold text-forest-800 hover:text-forest-900 inline-flex items-center space-x-2">
+              <span>Ver portfólio completo</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+          </div>
+
+          <div id="featured-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section id="view-catalog" class="view-section">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="mb-8">
+          <span class="text-xs uppercase tracking-[0.18em] text-brass-600 font-bold">Portfólio</span>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-1">Imóveis disponíveis</h1>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+          <aside class="bg-white p-6 rounded-2xl border border-sand-200 h-fit lg:sticky lg:top-24">
+            <div class="flex items-center justify-between mb-5 pb-3 border-b border-sand-100">
+              <h3 class="font-bold text-stone-900 text-sm uppercase tracking-wider">Filtrar</h3>
+              <button type="button" onclick="resetFilters()" class="text-xs font-medium text-stone-500 hover:text-forest-800">Limpar</button>
+            </div>
+
+            <div class="space-y-5">
               <div>
-                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Tipo de Imóvel</label>
-                <select id="hero-type" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                <label class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1.5">Local ou palavra-chave</label>
+                <input type="text" id="filter-search" oninput="applyFilters()" placeholder="Bairro, cidade..." class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-forest-800">
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1.5">Finalidade</label>
+                <div class="grid grid-cols-3 gap-1 bg-sand-100 p-1 rounded-xl">
+                  <button type="button" onclick="setPurposeFilter('')" id="btn-purpose-all" class="filter-purpose-btn py-1.5 text-xs font-bold rounded-lg bg-white text-stone-900 shadow-sm">Todos</button>
+                  <button type="button" onclick="setPurposeFilter('Venda')" id="btn-purpose-venda" class="filter-purpose-btn py-1.5 text-xs font-medium rounded-lg text-stone-600">Venda</button>
+                  <button type="button" onclick="setPurposeFilter('Aluguel')" id="btn-purpose-aluguel" class="filter-purpose-btn py-1.5 text-xs font-medium rounded-lg text-stone-600">Aluguel</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1.5">Tipo</label>
+                <select id="filter-type" onchange="applyFilters()" class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 text-sm font-medium focus:outline-none focus:border-forest-800">
                   <option value="">Todos os tipos</option>
                   <option value="Apartamento">Apartamento</option>
                   <option value="Casa">Casa</option>
@@ -135,244 +257,138 @@
                   <option value="Terreno">Terreno</option>
                 </select>
               </div>
+
               <div>
-                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Localização</label>
-                <input type="text" id="hero-location" placeholder="Cidade ou bairro" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-              </div>
-              <div class="flex items-end">
-                <button onclick="executeHeroSearch()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-4 rounded-lg shadow-lg shadow-emerald-600/30 transition-all flex items-center justify-center space-x-2">
-                  <i class="fa-solid fa-magnifying-glass"></i>
-                  <span>Buscar</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Featured Properties -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
-          <div>
-            <h2 class="text-3xl font-bold text-slate-900 tracking-tight">Imóveis em Destaque</h2>
-            <p class="text-slate-500 mt-2">Confira as melhores oportunidades selecionadas para você</p>
-          </div>
-          <button onclick="navigateTo('catalog')" class="mt-4 md:mt-0 text-emerald-600 hover:text-emerald-700 font-semibold flex items-center space-x-2 group">
-            <span>Ver todo o catálogo</span>
-            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-          </button>
-        </div>
-
-        <div id="featured-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <!-- Renderizado via JS -->
-        </div>
-      </div>
-    </section>
-
-    <section id="view-catalog" class="view-section">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div class="mb-8">
-          <h1 class="text-3xl font-bold text-slate-900">Catálogo de Imóveis</h1>
-          <p class="text-slate-500">Encontre a opção ideal utilizando nossos filtros detalhados</p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
-          
-          <!-- Sidebar de Filtros -->
-          <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 h-fit lg:sticky lg:top-28">
-            <div class="flex items-center justify-between mb-6 border-b border-slate-100 pb-4">
-              <h3 class="font-bold text-slate-800 text-lg flex items-center space-x-2">
-                <i class="fa-solid fa-sliders text-emerald-600"></i>
-                <span>Filtros</span>
-              </h3>
-              <button onclick="resetFilters()" class="text-xs text-slate-500 hover:text-emerald-600 font-medium">Limpar tudo</button>
-            </div>
-
-            <div class="space-y-5">
-              <!-- Busca Keyword -->
-              <div>
-                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Palavra-chave</label>
-                <div class="relative">
-                  <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-sm"></i>
-                  <input type="text" id="filter-search" oninput="applyFilters()" placeholder="Título, bairro, código..." class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                <div class="flex justify-between items-center mb-1.5">
+                  <label class="text-[11px] font-bold text-stone-500 uppercase tracking-wider">Valor máximo</label>
+                  <span id="price-limit-display" class="text-xs font-bold text-forest-800">Até R$ 5.000.000</span>
                 </div>
+                <input type="range" id="filter-price" min="1000" max="5000000" step="50000" value="5000000" oninput="updatePriceDisplay(); applyFilters()" class="w-full accent-forest-800 cursor-pointer">
               </div>
 
-              <!-- Finalidade -->
               <div>
-                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Finalidade</label>
-                <div class="grid grid-cols-3 gap-2">
-                  <button onclick="setPurposeFilter('')" id="btn-purpose-all" class="filter-purpose-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-emerald-600 bg-emerald-600 text-white transition-colors">Todos</button>
-                  <button onclick="setPurposeFilter('Venda')" id="btn-purpose-venda" class="filter-purpose-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition-colors">Venda</button>
-                  <button onclick="setPurposeFilter('Aluguel')" id="btn-purpose-aluguel" class="filter-purpose-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition-colors">Aluguel</button>
-                </div>
-              </div>
-
-              <!-- Tipo -->
-              <div>
-                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Tipo de Imóvel</label>
-                <select id="filter-type" onchange="applyFilters()" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-                  <option value="">Todos os Tipos</option>
-                  <option value="Apartamento">Apartamento</option>
-                  <option value="Casa">Casa</option>
-                  <option value="Cobertura">Cobertura</option>
-                  <option value="Terreno">Terreno</option>
-                </select>
-              </div>
-
-              <!-- Preço Máximo -->
-              <div>
-                <div class="flex justify-between items-center mb-1">
-                  <label class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Preço Máximo</label>
-                  <span id="price-limit-display" class="text-xs font-bold text-emerald-600">Até R$ 5.000.000</span>
-                </div>
-                <input type="range" id="filter-price" min="1000" max="5000000" step="50000" value="5000000" oninput="updatePriceDisplay(); applyFilters()" class="w-full accent-emerald-600">
-              </div>
-
-              <!-- Dormitórios Mínimos -->
-              <div>
-                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Quartos (Mínimo)</label>
-                <div class="flex space-x-2">
-                  <button onclick="setBedroomsFilter(0)" class="filter-bed-btn flex-1 py-1.5 border border-emerald-600 bg-emerald-600 text-white rounded-lg text-xs font-semibold">Qualquer</button>
-                  <button onclick="setBedroomsFilter(1)" class="filter-bed-btn flex-1 py-1.5 border border-slate-200 bg-slate-50 text-slate-600 rounded-lg text-xs font-semibold">1+</button>
-                  <button onclick="setBedroomsFilter(2)" class="filter-bed-btn flex-1 py-1.5 border border-slate-200 bg-slate-50 text-slate-600 rounded-lg text-xs font-semibold">2+</button>
-                  <button onclick="setBedroomsFilter(3)" class="filter-bed-btn flex-1 py-1.5 border border-slate-200 bg-slate-50 text-slate-600 rounded-lg text-xs font-semibold">3+</button>
+                <label class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1.5">Quartos</label>
+                <div class="grid grid-cols-4 gap-1.5">
+                  <button type="button" onclick="setBedroomsFilter(0)" class="filter-bed-btn py-1.5 border border-forest-800 bg-forest-800 text-white rounded-lg text-xs font-bold">Todos</button>
+                  <button type="button" onclick="setBedroomsFilter(1)" class="filter-bed-btn py-1.5 border border-sand-200 bg-sand-50 text-stone-600 rounded-lg text-xs font-medium">1+</button>
+                  <button type="button" onclick="setBedroomsFilter(2)" class="filter-bed-btn py-1.5 border border-sand-200 bg-sand-50 text-stone-600 rounded-lg text-xs font-medium">2+</button>
+                  <button type="button" onclick="setBedroomsFilter(3)" class="filter-bed-btn py-1.5 border border-sand-200 bg-sand-50 text-stone-600 rounded-lg text-xs font-medium">3+</button>
                 </div>
               </div>
             </div>
-          </div>
+          </aside>
 
-          <!-- Conteúdo do Catálogo -->
           <div class="lg:col-span-3">
-            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 pb-4 border-b border-slate-200 gap-4">
-              <span id="catalog-count" class="text-sm font-semibold text-slate-600">Carregando imóveis...</span>
-              <div class="flex items-center space-x-2 w-full sm:w-auto">
-                <span class="text-xs text-slate-500 whitespace-nowrap">Ordenar por:</span>
-                <select id="catalog-sort" onchange="applyFilters()" class="bg-white border border-slate-200 rounded-lg text-xs font-semibold p-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none w-full sm:w-auto">
-                  <option value="recent">Mais Recentes</option>
-                  <option value="price-asc">Menor Preço</option>
-                  <option value="price-desc">Maior Preço</option>
-                </select>
-              </div>
+            <div class="flex items-center justify-between mb-6 pb-3 border-b border-sand-200">
+              <span id="catalog-count" class="text-sm font-medium text-stone-600">Carregando...</span>
+              <select id="catalog-sort" onchange="applyFilters()" class="bg-white border border-sand-200 rounded-xl text-xs font-semibold px-3 py-2 focus:outline-none">
+                <option value="recent">Ordenar: Padrão</option>
+                <option value="price-asc">Menor valor</option>
+                <option value="price-desc">Maior valor</option>
+              </select>
             </div>
 
-            <!-- Grid de Imóveis -->
-            <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <!-- Renderizado via JS -->
-            </div>
+            <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- SIMULADOR -->
     <section id="view-simulator" class="view-section">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-          <span class="px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full uppercase tracking-wider">Planejamento Financeiro</span>
-          <h1 class="text-3xl font-extrabold text-slate-900 mt-2">Simulador de Financiamento</h1>
-          <p class="text-slate-500 mt-2">Calcule as parcelas estimadas e escolha o melhor sistema de amortização para o seu perfil</p>
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs uppercase tracking-[0.18em] text-brass-600 font-bold">Planejamento</span>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-1">Simulador de financiamento</h1>
+          <p class="text-stone-600 text-sm mt-2">Calcule uma estimativa de parcelas antes de agendarmos uma visita.</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <!-- Formulário -->
-          <div class="lg:col-span-5 bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+          <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-sand-200 space-y-4">
             <div>
-              <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Valor do Imóvel (R$)</label>
-              <input type="number" id="sim-property-value" value="500000" step="10000" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <label class="block text-[11px] font-bold text-stone-500 uppercase mb-1">Valor do Imóvel (R$)</label>
+              <input type="number" id="sim-property-value" value="500000" min="0" step="10000" oninput="calculateFinancing()" class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3.5 py-2.5 font-semibold text-stone-900 focus:outline-none focus:border-forest-800">
             </div>
-
             <div>
-              <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Entrada (R$)</label>
-              <input type="number" id="sim-down-payment" value="100000" step="5000" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <label class="block text-[11px] font-bold text-stone-500 uppercase mb-1">Entrada (R$)</label>
+              <input type="number" id="sim-down-payment" value="100000" min="0" step="5000" oninput="calculateFinancing()" class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3.5 py-2.5 font-semibold text-stone-900 focus:outline-none focus:border-forest-800">
             </div>
-
-            <div class="grid grid-cols-2 gap-4">
+            <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Prazo (Anos)</label>
-                <input type="number" id="sim-years" value="30" min="1" max="35" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                <label class="block text-[11px] font-bold text-stone-500 uppercase mb-1">Prazo (Anos)</label>
+                <input type="number" id="sim-years" value="30" min="1" max="35" oninput="calculateFinancing()" class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3.5 py-2.5 font-semibold text-stone-900 focus:outline-none focus:border-forest-800">
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Juros ao Ano (%)</label>
-                <input type="number" id="sim-interest" value="9.5" step="0.1" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                <label class="block text-[11px] font-bold text-stone-500 uppercase mb-1">Juros / Ano (%)</label>
+                <input type="number" id="sim-interest" value="9.5" min="0" step="0.1" oninput="calculateFinancing()" class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3.5 py-2.5 font-semibold text-stone-900 focus:outline-none focus:border-forest-800">
               </div>
             </div>
-
             <div>
-              <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Sistema de Amortização</label>
-              <select id="sim-system" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <label class="block text-[11px] font-bold text-stone-500 uppercase mb-1">Tabela</label>
+              <select id="sim-system" onchange="calculateFinancing()" class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3.5 py-2.5 font-semibold text-stone-900 focus:outline-none focus:border-forest-800">
                 <option value="SAC">SAC (Parcelas Decrescentes)</option>
                 <option value="PRICE">PRICE (Parcelas Fixas)</option>
               </select>
             </div>
-
-            <button onclick="calculateFinancing()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-lg shadow-lg shadow-emerald-600/30 transition-all flex items-center justify-center space-x-2">
-              <i class="fa-solid fa-calculator"></i>
-              <span>Calcular Financiamento</span>
-            </button>
           </div>
 
-          <!-- Resultado -->
-          <div class="lg:col-span-7 bg-slate-900 text-white p-6 sm:p-8 rounded-2xl flex flex-col justify-between shadow-xl">
+          <div class="lg:col-span-7 bg-forest-900 text-white p-6 sm:p-8 rounded-2xl flex flex-col justify-between">
             <div>
-              <div class="border-b border-slate-800 pb-4 mb-6">
-                <span class="text-xs text-emerald-400 font-semibold uppercase tracking-wider">Resultado da Simulação</span>
-                <h3 class="text-2xl font-bold mt-1" id="res-system-title">Sistema SAC</h3>
+              <span class="text-xs uppercase tracking-widest text-amber-200/80 font-semibold">Resultado Estimado</span>
+              <h3 class="font-serif text-2xl font-bold mt-1 pb-4 border-b border-white/10" id="res-system-title">Sistema SAC</h3>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
+                <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                  <span class="text-xs text-stone-300 block mb-1">Primeira Parcela</span>
+                  <span class="text-2xl font-bold text-white" id="res-first-payment">R$ 0</span>
+                </div>
+                <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                  <span class="text-xs text-stone-300 block mb-1">Última Parcela</span>
+                  <span class="text-2xl font-bold text-white" id="res-last-payment">R$ 0</span>
+                </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
-                <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-800">
-                  <span class="text-xs text-slate-400 block mb-1">Primeira Parcela</span>
-                  <span class="text-2xl font-extrabold text-emerald-400" id="res-first-payment">R$ 0,00</span>
+              <div class="space-y-2.5 text-sm border-t border-white/10 pt-5">
+                <div class="flex justify-between text-stone-300">
+                  <span>Valor Financiado</span>
+                  <span class="font-semibold text-white" id="res-financed-amount">R$ 0</span>
                 </div>
-                <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-800">
-                  <span class="text-xs text-slate-400 block mb-1">Última Parcela</span>
-                  <span class="text-2xl font-extrabold text-emerald-400" id="res-last-payment">R$ 0,00</span>
+                <div class="flex justify-between text-stone-300">
+                  <span>Juros Totais Estimados</span>
+                  <span class="font-semibold text-white" id="res-total-interest">R$ 0</span>
                 </div>
-              </div>
-
-              <div class="space-y-3 text-sm border-t border-slate-800 pt-6">
-                <div class="flex justify-between text-slate-300">
-                  <span>Valor Financiado:</span>
-                  <span class="font-bold text-white" id="res-financed-amount">R$ 0,00</span>
-                </div>
-                <div class="flex justify-between text-slate-300">
-                  <span>Total em Juros Est.:</span>
-                  <span class="font-bold text-white" id="res-total-interest">R$ 0,00</span>
-                </div>
-                <div class="flex justify-between text-slate-300">
-                  <span>Custo Total Estimado:</span>
-                  <span class="font-bold text-white" id="res-total-cost">R$ 0,00</span>
+                <div class="flex justify-between text-stone-300">
+                  <span>Total Estimado</span>
+                  <span class="font-semibold text-white" id="res-total-cost">R$ 0</span>
                 </div>
               </div>
             </div>
 
-            <div class="mt-8 pt-4 border-t border-slate-800 text-xs text-slate-400 leading-relaxed">
-              * Valores simulados de forma orientativa. Taxas e seguros obrigatórios (MIP/DFI) adicionais podem variar conforme a instituição financeira.
-            </div>
+            <p class="mt-6 pt-4 border-t border-white/10 text-xs text-stone-300">
+              Valores orientativos. Posso ajudar você a simular diretamente nos bancos com uso de FGTS.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- SALVOS / FAVORITOS -->
     <section id="view-favorites" class="view-section">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div class="mb-8 border-b border-slate-200 pb-4">
-          <h1 class="text-3xl font-bold text-slate-900">Meus Imóveis Favoritos</h1>
-          <p class="text-slate-500">Acompanhe os imóveis que você salvou para comparar ou agendar visita</p>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="mb-8 pb-4 border-b border-sand-200">
+          <span class="text-xs uppercase tracking-[0.18em] text-brass-600 font-bold">Sua Lista</span>
+          <h1 class="font-serif text-3xl font-bold text-stone-900 mt-1">Imóveis salvos</h1>
+          <p class="text-stone-500 text-sm mt-1">Separe os imóveis que você gostou para visitarmos juntos.</p>
         </div>
 
-        <div id="favorites-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Renderizado via JS -->
-        </div>
+        <div id="favorites-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
 
-        <div id="favorites-empty" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300">
-          <div class="w-16 h-16 bg-rose-50 text-rose-500 rounded-full flex items-center justify-center mx-auto mb-4">
-            <i class="fa-solid fa-heart text-2xl"></i>
-          </div>
-          <h3 class="text-lg font-bold text-slate-800">Sua lista de favoritos está vazia</h3>
-          <p class="text-slate-500 max-w-sm mx-auto mt-1 mb-6 text-sm">Navegue pelo nosso catálogo e clique no ícone de coração para salvar os imóveis que mais te agradarem.</p>
-          <button onclick="navigateTo('catalog')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-2.5 rounded-lg transition-colors">
-            Explorar Imóveis
+        <div id="favorites-empty" class="hidden text-center py-16 bg-white rounded-2xl border border-sand-200">
+          <i class="fa-regular fa-heart text-2xl text-stone-400 mb-3"></i>
+          <h3 class="font-serif text-xl font-bold text-stone-900">Sua lista ainda está vazia</h3>
+          <p class="text-stone-500 max-w-sm mx-auto mt-1 mb-6 text-sm">Toque no coração de qualquer imóvel para guardá-lo aqui.</p>
+          <button type="button" onclick="navigateTo('catalog')" class="bg-forest-800 hover:bg-forest-900 text-white font-semibold text-xs px-6 py-3 rounded-full transition-colors">
+            Ver imóveis disponíveis
           </button>
         </div>
       </div>
@@ -380,110 +396,86 @@
 
   </main>
 
-  <!-- Modal Detalhes do Imóvel -->
-  <div id="property-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full overflow-hidden my-8 relative max-h-[90vh] flex flex-col">
-      
-      <!-- Modal Header Close -->
-      <button onclick="closeModal()" class="absolute top-4 right-4 z-10 bg-slate-900/60 hover:bg-slate-900 text-white w-9 h-9 rounded-full flex items-center justify-center transition-colors">
-        <i class="fa-solid fa-xmark text-lg"></i>
+  <!-- MODAL DETALHES -->
+  <div id="property-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden bg-stone-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full overflow-hidden my-8 relative max-h-[90vh] flex flex-col">
+
+      <button type="button" aria-label="Fechar" onclick="closeModal()" class="absolute top-4 right-4 z-10 bg-white/90 hover:bg-white text-stone-900 w-9 h-9 rounded-full flex items-center justify-center shadow">
+        <i class="fa-solid fa-xmark"></i>
       </button>
 
       <div class="overflow-y-auto flex-grow">
-        <!-- Banner Imagem -->
-        <div class="relative h-64 sm:h-80 w-full bg-slate-200">
+        <div class="relative h-64 sm:h-80 w-full bg-sand-200">
           <img id="modal-image" class="w-full h-full object-cover" src="" alt="Foto do Imóvel">
-          <span id="modal-purpose" class="absolute bottom-4 left-4 bg-emerald-600 text-white font-bold text-xs uppercase px-3 py-1 rounded-full shadow"></span>
+          <span id="modal-purpose" class="absolute bottom-4 left-4 bg-forest-800 text-white font-semibold text-xs uppercase tracking-wider px-3 py-1 rounded-full"></span>
         </div>
 
         <div class="p-6 sm:p-8">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-sand-200 pb-6">
             <div>
-              <span id="modal-type" class="text-xs font-bold text-emerald-600 uppercase tracking-wider"></span>
-              <h2 id="modal-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1"></h2>
-              <p id="modal-address" class="text-slate-500 text-sm mt-1 flex items-center">
-                <i class="fa-solid fa-location-dot text-emerald-600 mr-2"></i>
+              <span id="modal-type" class="text-xs font-bold text-brass-600 uppercase tracking-wider"></span>
+              <h2 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-1"></h2>
+              <p id="modal-address" class="text-stone-500 text-sm mt-1 flex items-center">
+                <i class="fa-solid fa-location-dot text-forest-700 mr-2"></i>
                 <span></span>
               </p>
             </div>
             <div class="text-left sm:text-right">
-              <span class="text-xs text-slate-400 block font-medium">Valor Solicitado</span>
-              <span id="modal-price" class="text-2xl sm:text-3xl font-extrabold text-emerald-600"></span>
+              <span class="text-xs text-stone-400 block">Valor</span>
+              <span id="modal-price" class="text-2xl sm:text-3xl font-bold text-stone-900"></span>
             </div>
           </div>
 
-          <!-- Specs Badge Grid -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 py-6 border-b border-slate-100 text-center">
-            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
-              <i class="fa-solid fa-bed text-emerald-600 text-lg mb-1 block"></i>
-              <span id="modal-bedrooms" class="font-bold text-slate-800"></span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-6 border-b border-sand-200 text-center">
+            <div class="bg-sand-50 p-3 rounded-xl">
+              <span id="modal-bedrooms" class="font-semibold text-stone-800 text-sm"></span>
             </div>
-            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
-              <i class="fa-solid fa-bath text-emerald-600 text-lg mb-1 block"></i>
-              <span id="modal-bathrooms" class="font-bold text-slate-800"></span>
+            <div class="bg-sand-50 p-3 rounded-xl">
+              <span id="modal-bathrooms" class="font-semibold text-stone-800 text-sm"></span>
             </div>
-            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
-              <i class="fa-solid fa-car text-emerald-600 text-lg mb-1 block"></i>
-              <span id="modal-garage" class="font-bold text-slate-800"></span>
+            <div class="bg-sand-50 p-3 rounded-xl">
+              <span id="modal-garage" class="font-semibold text-stone-800 text-sm"></span>
             </div>
-            <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
-              <i class="fa-solid fa-ruler-combined text-emerald-600 text-lg mb-1 block"></i>
-              <span id="modal-area" class="font-bold text-slate-800"></span>
+            <div class="bg-sand-50 p-3 rounded-xl">
+              <span id="modal-area" class="font-semibold text-stone-800 text-sm"></span>
             </div>
           </div>
 
-          <!-- Description -->
-          <div class="py-6 border-b border-slate-100">
-            <h4 class="font-bold text-slate-900 text-base mb-2">Sobre este imóvel</h4>
-            <p id="modal-description" class="text-slate-600 leading-relaxed text-sm whitespace-pre-line"></p>
+          <div class="py-6 border-b border-sand-200">
+            <h4 class="font-bold text-stone-900 text-xs uppercase tracking-wider mb-2">Sobre este imóvel</h4>
+            <p id="modal-description" class="text-stone-600 leading-relaxed text-sm whitespace-pre-line"></p>
           </div>
 
-          <!-- Form de Contato Direto -->
           <div class="pt-6">
-            <div class="bg-emerald-50/50 rounded-2xl p-6 border border-emerald-100">
-              <div class="flex items-center space-x-3 mb-4">
-                <div class="w-10 h-10 bg-emerald-600 text-white rounded-full flex items-center justify-center">
-                  <i class="fa-solid fa-headset"></i>
-                </div>
+            <div class="bg-sand-50 rounded-2xl p-5 sm:p-6 border border-sand-200">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                 <div>
-                  <h4 class="font-bold text-slate-900">Agendar Visita ou Tirar Dúvidas</h4>
-                  <p class="text-xs text-slate-500">Preencha abaixo para falar diretamente com o corretor responsável</p>
+                  <h4 class="font-serif font-bold text-stone-900 text-lg">Agendar visita com Camila Andrade</h4>
+                  <p class="text-xs text-stone-500">Atendimento direto por WhatsApp ou e-mail</p>
                 </div>
+                <a id="modal-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center space-x-2 bg-forest-800 hover:bg-forest-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full transition-colors">
+                  <i class="fa-brands fa-whatsapp text-base"></i>
+                  <span>Chamar no WhatsApp</span>
+                </a>
               </div>
 
-              <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-3">
                 <input type="hidden" id="modal-property-id">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Seu Nome *</label>
-                    <input type="text" id="lead-name" required placeholder="Nome Completo" class="w-full bg-white border border-slate-200 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Seu Telefone / WhatsApp *</label>
-                    <input type="tel" id="lead-phone" required placeholder="(00) 00000-0000" class="w-full bg-white border border-slate-200 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-                  </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input type="text" id="lead-name" required placeholder="Seu nome *" class="w-full bg-white border border-sand-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest-800">
+                  <input type="tel" id="lead-phone" required placeholder="Seu WhatsApp *" class="w-full bg-white border border-sand-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest-800">
                 </div>
+                <input type="email" id="lead-email" required placeholder="Seu e-mail *" class="w-full bg-white border border-sand-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest-800">
+                <textarea id="lead-message" rows="2" placeholder="Qual o melhor dia ou horário para visitar?" class="w-full bg-white border border-sand-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest-800"></textarea>
 
-                <div>
-                  <label class="block text-xs font-semibold text-slate-600 mb-1">Seu E-mail *</label>
-                  <input type="email" id="lead-email" required placeholder="seu@email.com" class="w-full bg-white border border-slate-200 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-                </div>
-
-                <div>
-                  <label class="block text-xs font-semibold text-slate-600 mb-1">Mensagem</label>
-                  <textarea id="lead-message" rows="3" placeholder="Olá! Gostaria de agendar uma visita para este imóvel..." class="w-full bg-white border border-slate-200 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
-                </div>
-
-                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-lg shadow-lg shadow-emerald-600/20 transition-all">
-                  Enviar Mensagem para o Corretor
+                <button type="submit" class="w-full bg-stone-900 hover:bg-forest-800 text-white font-semibold py-3 rounded-xl text-sm transition-colors">
+                  Solicitar contato
                 </button>
               </form>
 
-              <!-- Feedback Sucesso -->
-              <div id="contact-success" class="hidden bg-emerald-100 border border-emerald-300 text-emerald-800 p-4 rounded-xl text-center space-y-2">
-                <i class="fa-solid fa-circle-check text-2xl text-emerald-600"></i>
-                <p class="font-bold text-sm">Mensagem enviada com sucesso!</p>
-                <p class="text-xs">O corretor responsável entrará em contato em breve.</p>
+              <div id="contact-success" class="hidden bg-white border border-forest-700/30 text-forest-900 p-4 rounded-xl text-center space-y-1">
+                <p class="font-bold text-sm">Mensagem recebida!</p>
+                <p class="text-xs text-stone-600">Entro em contato com você em breve.</p>
               </div>
             </div>
           </div>
@@ -493,46 +485,28 @@
     </div>
   </div>
 
-  <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div>
-          <div class="flex items-center space-x-3 mb-4">
-            <div class="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center">
-              <i class="fa-solid fa-building text-white text-sm"></i>
-            </div>
-            <span class="text-xl font-bold text-white">Imob<span class="text-emerald-500">Prime</span></span>
-          </div>
-          <p class="text-sm text-slate-400 leading-relaxed">
-            Sua referência em soluções imobiliárias de alto padrão. Transparência, inovação e excelência em atendimento.
-          </p>
-        </div>
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-stone-900 text-white text-xs font-medium px-4 py-3 rounded-full shadow-lg flex items-center space-x-2">
+    <i id="toast-icon" class="fa-solid fa-heart text-rose-400"></i>
+    <span id="toast-text"></span>
+  </div>
 
-        <div>
-          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Navegação Rápida</h4>
-          <ul class="space-y-2 text-sm">
-            <li><button onclick="navigateTo('home')" class="hover:text-emerald-400 transition-colors">Início</button></li>
-            <li><button onclick="navigateTo('catalog')" class="hover:text-emerald-400 transition-colors">Catálogo de Imóveis</button></li>
-            <li><button onclick="navigateTo('simulator')" class="hover:text-emerald-400 transition-colors">Simulador de Financiamento</button></li>
-            <li><button onclick="navigateTo('favorites')" class="hover:text-emerald-400 transition-colors">Meus Favoritos</button></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Atendimento</h4>
-          <p class="text-sm mb-2"><i class="fa-solid fa-phone text-emerald-500 mr-2"></i> (11) 4003-0000</p>
-          <p class="text-sm mb-2"><i class="fa-brands fa-whatsapp text-emerald-500 mr-2"></i> (11) 99999-8888</p>
-          <p class="text-sm"><i class="fa-solid fa-envelope text-emerald-500 mr-2"></i> contato@imobprime.com.br</p>
-        </div>
+  <!-- Rodapé Pessoal -->
+  <footer class="bg-sand-100 text-stone-600 border-t border-sand-200 mt-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <span class="font-serif text-lg font-bold text-stone-900 block">Camila Andrade</span>
+        <span class="text-xs text-stone-500">Corretora de Imóveis &bull; CRECI 123456-F &bull; (11) 99999-8888</span>
       </div>
-
-      <div class="border-t border-slate-800 mt-8 pt-8 text-xs text-center text-slate-500">
-        &copy; 2026 ImobPrime - Todos os direitos reservados.
+      <div class="flex flex-wrap gap-5 text-xs font-medium">
+        <button type="button" onclick="navigateTo('home')" class="hover:text-stone-900">Início</button>
+        <button type="button" onclick="navigateTo('catalog')" class="hover:text-stone-900">Imóveis</button>
+        <button type="button" onclick="navigateTo('simulator')" class="hover:text-stone-900">Simulador</button>
+        <button type="button" onclick="navigateTo('favorites')" class="hover:text-stone-900">Salvos</button>
       </div>
     </div>
   </footer>
 
-  <!-- Lógica da Aplicação -->
   <script src="script.js"></script>
 </body>
 </html>
